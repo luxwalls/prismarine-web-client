@@ -28,7 +28,8 @@ if (process.argv[3] === 'dev') {
   app.use(express.static(path.join(__dirname, './public')))
 }
 
-// Start the server
-const server = app.listen(process.argv[2] === undefined ? 8080 : process.argv[2], function () {
+// Start the server — prefer the PORT env var (Render/Heroku/etc), then argv, then 8080
+const port = process.env.PORT || (process.argv[2] === undefined ? 8080 : process.argv[2])
+const server = app.listen(port, function () {
   console.log('Server listening on port ' + server.address().port)
 })

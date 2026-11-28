@@ -1,0 +1,9 @@
+services:
+  # Lux Web — Minecraft web client (fork of PrismarineJS/prismarine-web-client, MIT)
+  # Deploy: Render Dashboard -> New -> Blueprint -> select luxwalls/prismarine-web-client
+  - type: web
+    name: lux-web
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /config.json
